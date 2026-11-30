@@ -83,9 +83,16 @@ def event_form(db, event_id, **changes):
 
 def test_public_pages(app):
     client = app.test_client()
-    for path in ['/', '/activities', '/classement', '/faq','/contact','/login','/signup','/legal/terms','/legal/legal_notice','/forgot-password','/health']:
+    for path in ['/', '/activities', '/classement', '/faq','/structure','/contact','/login','/signup','/legal/terms','/legal/legal_notice','/forgot-password','/health']:
         assert client.get(path).status_code == 200, path
     assert client.get('/missing').status_code == 404
+    home = client.get('/')
+    assert 'Structure de ce projet' in home.text
+    assert '/structure' in home.text
+    page = client.get('/structure')
+    assert 'Structure de ce projet' in page.text
+    assert 'structure.js' in page.text
+    assert 'vis-network' in page.text
 
 
 def test_signup_roles_duplicates_and_password(app, db):

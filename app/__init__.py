@@ -41,7 +41,7 @@ LEGAL_TITLES = {
     'legal_notice': 'Mentions légales',
     'privacy': 'Politique de confidentialité',
 }
-PUBLIC_PATHS = ('/', '/activities', '/classement', '/faq', '/contact', '/legal/terms', '/legal/legal_notice', '/legal/privacy')
+PUBLIC_PATHS = ('/', '/activities', '/classement', '/faq', '/structure', '/contact', '/legal/terms', '/legal/legal_notice', '/legal/privacy')
 MIN_INTERESTS = 3
 INTEREST_FREE = {'mcp_endpoint', 'mcp_settings', 'assistant_chat', 'static', 'interests', 'logout', 'legal', 'privacy_redirect', 'robots', 'sitemap', 'favicon', 'health', 'media', 'media_avatar', 'poster', 'stop_impersonation', 'public_ticket', 'public_ticket_qr'}
 
@@ -1563,6 +1563,10 @@ def create_app(config=None):
     @app.get('/faq')
     def faq():
         return render_template('faq.html', faqs=query('SELECT * FROM faqs WHERE published ORDER BY sort_order,id'))
+
+    @app.get('/structure')
+    def structure():
+        return render_template('structure.html')
 
     @app.get('/legal/<kind>')
     def legal(kind):
