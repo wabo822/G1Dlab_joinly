@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Structure de ce projet — Joinly</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='structure.css') }}">
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="caption">
+  <b>Structure de ce projet</b><br>
+  Modules <code>app/</code> et <code>database/</code> · nœuds de fichiers et fonctions avec au moins 6 connexions · 117 nœuds · 250 arêtes.<br>
+  Les tests et scripts ont été exclus pour garder le graphe lisible. Diagramme généré avec Graphify.<br>
+  <a href="{{ url_for('home') }}">Retour à Joinly</a>
+</div>
+<div id="graph"></div>
+<script src="{{ url_for('static', filename='structure.js') }}"></script>
+</body>
+</html>

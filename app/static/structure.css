@@ -1,0 +1,8 @@
+html,body { margin:0; height:100%; background:#0f0f1a; color:#e0e0e0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  #graph { width:100%; height:100%; }
+  #caption { position:absolute; left:16px; top:16px; z-index:2; background:rgba(26,26,46,.92); border:1px solid #2a2a4e; border-radius:8px; padding:10px 14px; font-size:13px; line-height:1.5; }
+  #caption b { color:#fff; }
+
+  #caption a { color:#9dc0ff; }
+  #caption a:hover { color:#fff; }
+  #caption code { font-size:12px; }
